@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>凌科仓库管理系统</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container my-4">
+    <h1 class="mb-4">凌科仓库管理系统</h1>
+
+    <div class="row">
+      <div class="col-md-5">
+        <div class="card mb-3">
+          <div class="card-header">入库</div>
+          <div class="card-body">
+            <form id="inbound-form">
+              <div class="mb-2">
+                <label class="form-label">设备类型</label>
+                <input list="deviceTypes" name="device_type" id="in-device_type" class="form-control" required>
+                <datalist id="deviceTypes"></datalist>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">品牌</label>
+                <input list="brands" name="brand" id="in-brand" class="form-control" required>
+                <datalist id="brands"></datalist>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">型号</label>
+                <input list="models" name="model" id="in-model" class="form-control" required>
+                <datalist id="models"></datalist>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">进货价格（单价）</label>
+                <input list="prices" name="purchase_price" id="in-price" type="number" step="0.01" class="form-control" required>
+                <datalist id="prices"></datalist>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">合同编号</label>
+                <input list="contracts" name="contract_no" id="in-contract" class="form-control">
+                <datalist id="contracts"></datalist>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">数量</label>
+                <input name="quantity" id="in-quantity" type="number" min="1" class="form-control" required>
+              </div>
+              <div class="d-grid">
+                <button class="btn btn-primary" type="submit">确认入库</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">出库</div>
+          <div class="card-body">
+            <div id="out-alert"></div>
+            <form id="outbound-form">
+              <div class="mb-2">
+                <label class="form-label">选择库存批次</label>
+                <select id="batch-select" class="form-select" required></select>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">出库数量</label>
+                <input id="out-quantity" type="number" min="1" class="form-control" required>
+              </div>
+              <div class="mb-2">
+                <label class="form-label">出库单价</label>
+                <input id="out-price" type="number" step="0.01" class="form-control" required>
+              </div>
+              <div class="d-grid">
+                <button class="btn btn-danger" type="submit">确认出库</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="col-md-7">
+        <div class="card mb-3">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span>我的仓库（合并报表）</span>
+            <div class="input-group" style="width: 420px;">
+              <input id="search-type" placeholder="设备类型" class="form-control form-control-sm">
+              <input id="search-brand" placeholder="品牌" class="form-control form-control-sm">
+              <input id="search-model" placeholder="型号" class="form-control form-control-sm">
+              <input id="search-contract" placeholder="合同编号" class="form-control form-control-sm">
+              <button id="search-btn" class="btn btn-sm btn-outline-secondary">搜索</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div id="inventory-report"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">出库报表</div>
+          <div class="card-body">
+            <div id="outbound-report"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="mt-4 text-muted small">凌科仓库管理系统 · 本地单机版</footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

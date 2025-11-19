@@ -1,0 +1,7 @@
+{
+  "host": "localhost",
+  "user": "root",
+  "password": "your_mysql_password",
+  "database": "lingke_warehouse",
+  "port": 3306
+}

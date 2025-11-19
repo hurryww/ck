@@ -1,0 +1,42 @@
+{
+  "name": "lingke-warehouse",
+  "version": "1.0.0",
+  "description": "凌科仓库管理系统 - 单机版 (Electron + Express + MySQL)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "node server.js & electron .",
+    "postinstall": "electron-builder install-app-deps",
+    "dist": "electron-builder --publish never"
+  },
+  "author": "凌科仓库管理系统",
+  "license": "MIT",
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "express": "^4.18.2",
+    "mysql2": "^3.3.0",
+    "socket.io": "^4.7.2"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.6.0"
+  },
+  "build": {
+    "appId": "com.lingke.warehouse",
+    "productName": "凌科仓库管理系统",
+    "files": [
+      "!node_modules/**/*.map"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}
